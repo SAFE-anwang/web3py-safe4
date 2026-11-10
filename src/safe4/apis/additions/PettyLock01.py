@@ -6,8 +6,8 @@ from ...types.accountmanager import AccountRecord, AccountAmountInfo
 
 
 class PettyLock01(Safe4Contract):
-    def __init__(self, w3: Web3, chainId: int):
-        if chainId == 6666666:
+    def __init__(self, w3: Web3):
+        if w3.eth.chain_id == 6666666:
             super().__init__(w3, Safe4ContractAddress.PettyLock01_Test, Safe4ContractABI.PettyLockABI)
         else:
             super().__init__(w3, Safe4ContractAddress.PettyLock01_Main, Safe4ContractABI.PettyLockABI)

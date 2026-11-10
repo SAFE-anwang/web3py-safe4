@@ -5,7 +5,7 @@ from .apis.additions import DAppManager, PettyLock01, PettyLock001
 
 
 class Safe4:
-    def __init__(self, w3: Web3, chainId: int = 6666666):
+    def __init__(self, w3: Web3):
         self.sysproperty: SysProperty = SysProperty(w3)
         self.accountmanager: AccountManager = AccountManager(w3)
         self.masternode: MasterNode = MasterNode(w3)
@@ -13,6 +13,6 @@ class Safe4:
         self.snvote: SNVote = SNVote(w3)
         self.proposal: Proposal = Proposal(w3)
         self.safe3: Safe3 = Safe3(w3)
-        self.dappmanager: DAppManager = DAppManager(w3, chainId)
-        self.pettylock01: PettyLock01 = PettyLock01(w3, chainId)
-        self.pettylock001: PettyLock001 = PettyLock001(w3, chainId)
+        self.dappmanager: DAppManager = DAppManager(w3)
+        self.pettylock01: PettyLock01 = PettyLock01(w3)
+        self.pettylock001: PettyLock001 = PettyLock001(w3)

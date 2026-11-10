@@ -6,8 +6,8 @@ from ...types.dapp import DAppInfo
 
 
 class DAppManager(Safe4Contract):
-    def __init__(self, w3: Web3, chainId: int):
-        if chainId == 6666666:
+    def __init__(self, w3: Web3):
+        if w3.eth.chain_id == 6666666:
             super().__init__(w3, Safe4ContractAddress.DAppManagerContractAddr_Test, Safe4ContractABI.DAppManagerABI)
         else:
             super().__init__(w3, Safe4ContractAddress.DAppManagerContractAddr_Main, Safe4ContractABI.DAppManagerABI)
