@@ -27,6 +27,14 @@ class SuperNode:
         return self.logicContract.call(privateKey=privateKey, method="turnRegister",
                                        parameters=[Web3.to_checksum_address(addr), lockID])
 
+    def quit(self, privateKey: str, id: int, lockID: int) -> str:
+        return self.logicContract.call(privateKey=privateKey, method="quit",
+                                       parameters=[id, lockID])
+
+    def remove(self, privateKey: str, id: int, lockID: int) -> str:
+        return self.logicContract.call(privateKey=privateKey, method="remove",
+                                       parameters=[id, lockID])
+
     def changeAddress(self, privateKey: str, addr: str, newAddr: str) -> str:
         return self.logicContract.call(privateKey=privateKey, method="changeAddress",
                                        parameters=[Web3.to_checksum_address(addr), Web3.to_checksum_address(newAddr)])
